@@ -1,0 +1,224 @@
+.todo-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.todo-item.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.todo-item.removing {
+  opacity: 0;
+  transform: translateX(20px) scale(0.96);
+  pointer-events: none;
+}
+
+.todo-item:hover {
+  border-color: var(--border-2);
+  box-shadow: var(--shadow);
+}
+
+.todo-item.completed {
+  background: var(--bg-2);
+  border-color: var(--border);
+}
+
+.todo-item.completed:hover {
+  box-shadow: none;
+}
+
+.todo-priority-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--priority-color);
+  opacity: 0.8;
+  border-radius: 3px 0 0 3px;
+}
+
+.todo-item.completed .todo-priority-bar {
+  opacity: 0.2;
+}
+
+.todo-check {
+  flex-shrink: 0;
+  background: transparent;
+  padding: 0;
+  margin-top: 1px;
+}
+
+.check-ring {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--priority-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.todo-item.completed .check-ring {
+  background: var(--priority-color);
+  border-color: var(--priority-color);
+  animation: checkPop 0.3s ease;
+}
+
+.todo-check:hover .check-ring {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--priority-color) 20%, transparent);
+}
+
+.check-icon {
+  color: #000;
+}
+
+.todo-item.completed .check-icon {
+  color: #000;
+}
+
+.todo-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.todo-text {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.5;
+  word-break: break-word;
+  cursor: default;
+  transition: color 0.2s ease;
+}
+
+.todo-item.completed .todo-text {
+  text-decoration: line-through;
+  color: var(--text-3);
+}
+
+.todo-edit-input {
+  background: var(--surface-3);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 14.5px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  padding: 6px 10px;
+  width: 100%;
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.todo-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.todo-priority {
+  font-size: 10px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 20px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.todo-category {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--text-3);
+  background: var(--surface-3);
+  padding: 3px 8px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+}
+
+.todo-date {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--text-3);
+}
+
+.todo-done-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-family: var(--font-mono);
+  color: var(--green);
+  background: var(--green-dim);
+  padding: 3px 8px;
+  border-radius: 20px;
+  letter-spacing: 0.05em;
+}
+
+.todo-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.todo-item:hover .todo-actions {
+  opacity: 1;
+}
+
+.todo-action {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  transition: all 0.15s ease;
+}
+
+.todo-action.edit {
+  color: var(--text-3);
+}
+
+.todo-action.edit:hover {
+  background: var(--surface-3);
+  color: var(--accent);
+}
+
+.todo-action.delete {
+  color: var(--text-3);
+}
+
+.todo-action.delete:hover {
+  background: var(--red-dim);
+  color: var(--red);
+}
+
+@media (max-width: 500px) {
+  .todo-actions { opacity: 1; }
+  .todo-item { padding: 14px 12px; }
+}
